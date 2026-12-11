@@ -14,9 +14,9 @@ The storyboard, the VO script and the review sheet go to Google Drive, so stakeh
 
 Upload with `textContent`. Create a project folder (`application/vnd.google-apps.folder`) and put all three in it, unless the user names a folder (`parentId`, find it with `search_files`); if they name one later, move the files there.
 
-**Revisions.** Edit the files in place, so the links never change and Drive keeps the version history: the Google Docs connector's `update_doc` for the storyboard and VO script, and the Google Sheets connector's `update_values` for the review sheet. Read the `google-workspace` skill before the first edit; it has the position and range helpers. Say what changed in a line, and note it in the doc's revision line at the top ("v2, 5 Nov: scenes 3 and 7 rewritten"). Only if those connectors aren't attached, post a new file with a bumped version (`v2`), add `(superseded)` to the old one's title via `update_file`, and give the user the new link.
+**Revisions.** Edit the files in place, so the links never change and Drive keeps the version history: the Google Docs connector's `update_doc` for the storyboard and VO script, and the Google Sheets connector's `update_values` for the review sheet. Read the `google-workspace` skill before the first edit; it has the position and range helpers. Say what changed in a line, and note it in the doc's revision line at the top ("v2, 5 Nov: scenes 3 and 7 rewritten"). Only if you have neither connector, post a new file with a bumped version (`v2`), add `(superseded)` to the old one's title via `update_file`, and give the user the new link.
 
-**No connector.** Try the `google-workspace` skill. If neither is available, write `.docx` (via `docx` skill) and `.xlsx` (via `xlsx` skill) locally, tell the user they weren't uploaded and why, and suggest connecting Google Drive.
+**No connector.** Try the `google-workspace` skill. If neither is available, write `.docx` (via `docx` skill) and `.xlsx` (via `xlsx` skill) locally, tell the user you didn't upload them and why, and suggest connecting Google Drive.
 
 Style all docs with your brand kit: its heading and body fonts, its text colour, the accent only as a small mark (a rule or label), sentence-case headings, and copy that follows `../brand/voice.md` if you have one.
 
@@ -50,7 +50,7 @@ End with an "Open questions" list. Approval gate: ask the user to comment in the
 
 ## VO script / cue sheet doc
 
-A performer-friendly version: one row per line with scene, timecode, the line (large, with pause marks `/` and emphasis in bold), and what's on screen at that moment. Add a short delivery note at the top (pace, tone, a reference). For a talking head, add framing notes: eyeline to lens, head and shoulders in frame with room around them, since the same footage is used full screen and cropped to the bottom-right circle.
+A performer-friendly version: one row per line with scene, timecode, the line (large, with pause marks `/` and emphasis in bold), and what's on screen at that moment. Add a short delivery note at the top (pace, tone, a reference). For a talking head, add framing notes: eyeline to lens, head and shoulders in frame with room around them, since the same footage runs full screen and cropped to the bottom-right circle.
 
 ## Review sheet (Google Sheet)
 

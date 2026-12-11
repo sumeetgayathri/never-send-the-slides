@@ -1,6 +1,6 @@
 ---
 name: branded-video-pipeline
-description: An end-to-end pipeline for turning source content (a script, a Google Doc, pasted text, or a named concept) into a finished, studio-quality animated video. Recommends a motion style from a 50-style menu, builds in HyperFrames (Remotion only on request), distills the big idea, delivers the storyboard and VO script as Google Docs, offers a look check of sample scenes and an independent reviewer, builds on your own brand kit (palette, type, logo and voice rules, in brand/), voices it via VoiceStudio (falling back to HeyGen, then free TTS) or times it to the user's own VO or talking head, adds an optional free score, gives it sound effects and checks the sound with earshot at the level the user picks, and returns a Google Sheet review sheet. Use this ALONGSIDE `hyperframes` (or the Remotion skills) for any "make/create/build a video" request; it supplies the brand-kit step, the intake questions, and the parallel-agent build strategy.
+description: Turns source content (a script, a Google Doc, pasted text or a named concept) into a finished, studio-quality animated video in your brand. It recommends a motion style from a 50-style menu, builds in HyperFrames (Remotion only on request), finds the big idea, writes the storyboard and VO script as Google Docs, offers a look check and an independent reviewer, and works to your brand kit (palette, type, logo and voice rules, in brand/). It voices the script with VoiceStudio (then HeyGen, then free TTS) or times it to your own VO or talking head, adds an optional free score and sound effects, checks the sound with earshot and returns a Google Sheet review sheet. Use it ALONGSIDE `hyperframes` (or the Remotion skills) for any "make/create/build a video" request. It supplies the brand-kit step, the intake questions and the parallel-agent build strategy.
 ---
 
 # Branded video pipeline
@@ -21,7 +21,7 @@ Run this skill in the main conversation. Intake and every approval gate need the
 | `references/styles/` | The full build spec for the chosen style, if it has one (the menu entry names it). Read once, at the look check. Specs describe the style's native look; the brand comes from `brand-kit.md` |
 | `references/brand-kit.md` | At the look check, before designing any scene: your brand kit applied to motion: palette roles, type, logo files and limits, photo rules and the checks |
 | `references/layout-carp.md` | The look check: CARP (proximity, alignment, repetition, contrast), colour pairs that read, and margins. Copy its rules into `BUILD-KIT.md` |
-| `references/services.md` | When the user asks what Claude can call, or when a build is about to use a service they may not know: every service and tool the pipeline calls (HyperFrames, VoiceStudio, Parakeet, earshot, Higgsfield and more), when it is used and a link (generated from `services.json`) |
+| `references/services.md` | When the user asks what Claude can call, or when a build is about to use a service they may not know: every service and tool the pipeline calls (HyperFrames, VoiceStudio, Parakeet, earshot, Higgsfield and more), when the pipeline uses it and a link (generated from `services.json`) |
 | `references/fixes.md` | Before the first fix, at the render gate, and when a review comes back: sort each fix by size, keep fixers short-lived and trim their checks, settle the inputs before the build, show set pieces early, and review once |
 | `references/design-cards.md` | The end of the look check, when Sonnet builders will build scenes: how to write `DESIGN-CARDS.md`, one card per scene |
 | `references/taste-check.mjs` | Builders and `bvp-qa-runner`: measures margins, type size and colour pairs in a built film (`node taste-check.mjs <project>`) |
@@ -29,7 +29,7 @@ Run this skill in the main conversation. Intake and every approval gate need the
 | `references/audio-and-voice.md` | Picking and locking the voice, the VO engines (VoiceStudio, then HeyGen, then free TTS), user VO timing, and the background score's sourcing and mix |
 | `references/sound.md` | The sound question at intake (its four levels and what each costs), then the earshot steps for the chosen level: cues, music by listening, the sound kit, the targets, the listening review and real recorded sound |
 | `references/open-guide.sh` | Opening the guide, the gallery or one style in the user's browser |
-| `references/intake.md` | As intake starts: each question's options and recommendations, the one-line notes and the defaults that aren't asked |
+| `references/intake.md` | As intake starts: each question's options and recommendations, the one-line notes and the defaults you don't ask about |
 | `references/auto-build.md` | Only for an auto build: its defaults and what still happens |
 | `references/long-films.md` | Only for a film over about five minutes: chapters, waves and chapter files |
 | `references/talking-head.md` | Only when the user supplies a talking head: the layout and framing |
@@ -43,7 +43,7 @@ Run this skill in the main conversation. Intake and every approval gate need the
 
 ## Before the first video: the allied skills
 
-The pipeline works with other skills and tools: HyperFrames, earshot for sound, reanimate and argo for reference and product footage, the research and QA MCP servers, and any brand skills you have installed. `setup.sh` offers them at install. Before the first intake, run `bash <this skill's folder>/setup.sh --check`. If its last line says `offered: never` and anything is missing, or agents are `stale`, or pieces failed or were blocked, follow "First run" in `references/tooling.md`: one question, asked once. Never install in an auto build.
+The pipeline works with other skills and tools: HyperFrames, earshot for sound, reanimate and argo for reference and product footage, the research and QA MCP servers, and any brand skills you have installed. `setup.sh` offers them at install. Before the first intake, run `bash <this skill's folder>/setup.sh --check`. If its last line says `offered: never` and anything is missing, or agents are `stale`, or pieces failed or the check blocked them, follow "First run" in `references/tooling.md`: one question, asked once. Never install in an auto build.
 
 ## 1. Read the source and find the big idea
 
@@ -75,13 +75,13 @@ Then write the big idea: a one-paragraph thesis (the one thing the video must la
 Ask everything in two `AskUserQuestion` rounds, four questions each (plus the rare length call below), and skip anything the user already answered. The order matters: no question recommends something based on an answer that comes later. Don't ask questions mid-build.
 
 - **Round one:** style (a), voiceover (b), score (c), audience and ambition (d).
-- **Round two:** approvals (e), sound (f), the reviewer (g) and the builder model (h). Length (i) is asked only if it can't be estimated, in a short third call.
+- **Round two:** approvals (e), sound (f), the reviewer (g) and the builder model (h). Ask length (i) only if you can't estimate it, in a short third call.
 
-**Short films skip round two.** For a film of about three minutes or less, replace round two with one question: "Use the usual settings?" Its recommended option spells them out from round one's answers: the approvals (e) the scene count recommends, sound effects, checked (if earshot is installed), the reviewer as (g) recommends it, the builder model (h) as it recommends, and the estimated length. "Let me choose" asks the full round two.
+**Short films skip round two.** For a film of about three minutes or less, replace round two with one question: "Use the usual settings?" Its recommended option spells them out from round one's answers: the approvals (e) the scene count recommends, sound effects, checked (if earshot is installed), the reviewer as (g) recommends, the builder model (h) as it recommends, and the estimated length. "Let me choose" asks the full round two.
 
-**Answers that need typing** (a music mood, an exact length) go in the question's "Other" field; say so in the option description that needs it. Don't add questions for them.
+**Answers that need typing** (a music mood, an exact length) go in the question's "Other" field; say so in the option description that needs it. Don't add more questions.
 
-**The questions, their options and what each recommends are in `references/intake.md`;** read it as intake starts. It also has the defaults that aren't asked: HyperFrames (Remotion only when named, with its licence note), 4K, the bundled brand, a project folder in Drive, and the length table that sets the process (over about five minutes: `references/long-films.md`; over 15 minutes of animation: offer a series instead).
+**The questions, their options and what each recommends are in `references/intake.md`;** read it as intake starts. It also has the defaults you don't ask about: HyperFrames (Remotion only when named, with its licence note), 4K, the bundled brand, a project folder in Drive, and the length table that sets the process (over about five minutes: `references/long-films.md`; over 15 minutes of animation: offer a series instead).
 
 ## 2b. Auto build
 
@@ -89,31 +89,31 @@ When the user picks the auto build or asks for it in their own words ("auto buil
 
 ## 3. Storyboard
 
-Single-threaded: a good narrative can't be parallelized. Write `STORYBOARD.md` (or `hyperframes`'s own `BRIEF.md` / `STORYBOARD.md`) in the fields listed in `references/google-workspace-deliverables.md`. Every parallel agent reads this file as the single source of truth. Each scene's visual concept names its **signature move** (section 7), and with a talking head, the speaker's state (full screen, circle, or off). For a film over about five minutes, write it in chapters (`references/long-films.md`).
+Single-threaded: you can't parallelize a good narrative. Write `STORYBOARD.md` (or `hyperframes`'s own `BRIEF.md` / `STORYBOARD.md`) in the fields listed in `references/google-workspace-deliverables.md`. Every parallel agent reads this file as the single source of truth. Each scene's visual concept names its **signature move** (section 7), and with a talking head, the speaker's state (full screen, circle, or off). For a film over about five minutes, write it in chapters (`references/long-films.md`).
 
-All copy (on-screen text and narration) is written through the voice guide as it's drafted, not fixed in a cleanup pass. Use `brand/voice.md` if the brand kit has one, and plain English in the active voice if it doesn't. Be specific rather than clever, cut AI-sounding inflation and generic openers, and avoid em dashes. The VO script written here is final copy: nothing downstream rewrites it.
+Write all copy (on-screen text and narration) through the voice guide as you draft it, not in a cleanup pass. Use `brand/voice.md` if the brand kit has one, and plain English in the active voice if it doesn't. Be specific rather than clever, cut AI-sounding inflation and generic openers, and avoid em dashes. The VO script written here is final copy: nothing downstream rewrites it.
 
 Three rules for words that are heard, on top of the voice guide (which wins where they meet):
 - A list that's read aloud also appears on screen, item by item.
 - Every sentence has a picture or a beat. If it doesn't, cut it.
 - Write how a term is said wherever a voice engine could misread it, as `{shown|spoken}` (`{CLI|C L I}`, `{2026|twenty twenty-six}`). The VO doc shows the written form, and the voice gets the spoken one (`references/audio-and-voice.md`).
 
-**Every claim gets a source.** Each number, date, quote and factual claim, on screen or in the words, gets a row in the storyboard's facts table: the claim as it appears, its source and link, the source's exact wording, and its date or period (`references/google-workspace-deliverables.md`). Partial periods say so ("to date", "Q1 to Q3"), and illustrative data is labelled as such on screen. A claim without a source is cut or flagged to the user, never kept.
+**Every claim gets a source.** Each number, date, quote and factual claim, on screen or in the words, gets a row in the storyboard's facts table: the claim as it appears, its source and link, the source's exact wording, and its date or period (`references/google-workspace-deliverables.md`). Partial periods say so ("to date", "Q1 to Q3"), and you label illustrative data as such on screen. A claim without a source is cut or flagged to the user, never kept.
 
 **Concept check, before you publish.** Do it in the storyboard, where fixing a weak film is cheapest:
-1. **Retell it in three sentences.** If you can't, the big idea isn't settled.
+1. **Retell it in three sentences.** If you can't, the big idea isn't clear yet.
 2. **The muted stranger.** With the sound off, would a stranger get what this is, why it matters to them, and what to do or remember?
 3. **Picture or page.** Tag every scene P (a picture: something shown) or G (a page: text to read), and E (an event: something happens) or S (a state: something just sits there). If more than a third are pages or states, it's slides that move: rework those scenes before anyone approves it.
 
 Put the three-sentence retell and the tags in the storyboard, so the user sees the check.
 
-**Pick the voice with the storyboard.** For a generated voiceover, choose and lock the voice yourself (`references/audio-and-voice.md`, "Pick and lock the voice"), render the first line as a sample, and open it for the user alongside the docs, with two alternates named. The voice is approved with the storyboard.
+**Pick the voice with the storyboard.** For a generated voiceover, choose and lock the voice yourself (`references/audio-and-voice.md`, "Pick and lock the voice"), render the first line as a sample, and open it for the user alongside the docs, with two alternates named. The user approves the voice with the storyboard.
 
 Publish the storyboard and, if there's narration, the VO script as Google Docs, and give the user both links.
 
-**If the user picked an approval of the plan, stop here** until they explicitly sign off. A correction is not a sign-off: revise the doc (`references/google-workspace-deliverables.md`, "Revisions"), and present it again. Read the doc comments if they say they left feedback there.
+**If the user picked an approval of the plan, stop here** until they sign off. A correction is not a sign-off: revise the doc (`references/google-workspace-deliverables.md`, "Revisions"), and present it again. Read the doc comments if they say they left feedback there.
 
-**Voice it now.** As soon as the VO script is approved (or written, with no plan approval), spawn one `bvp-vo-producer` (Haiku, low) with the locked voice, to voice it and return word timings. It runs while you do the look check, so every scene is built to the real clock. If the user will supply their own VO later, build on estimated timings and retime in coalesce. **With a supplied voiceover or talking head, lock the clock before any scene builder starts** (`references/fixes.md` section 4): one word-timing source that times words well, snapped to the silences, and every cut, breath mute and inserted pause applied to the audio first. Scenes read times through a helper, never as hard-coded film seconds.
+**Voice it now.** As soon as the user approves the VO script (or you write it, with no plan approval), spawn one `bvp-vo-producer` (Haiku, low) with the locked voice, to voice it and return word timings. It runs while you do the look check, so you build every scene to the real clock. If the user will supply their own VO later, build on estimated timings and retime in coalesce. **With a supplied voiceover or talking head, lock the clock before any scene builder starts** (`references/fixes.md` section 4): one word-timing source that times words well, snapped to the silences, and every cut, breath mute and inserted pause applied to the audio first. Scenes read times through a helper, never as hard-coded film seconds.
 
 Update `PIPELINE-STATE.md` (section 9).
 
@@ -125,7 +125,7 @@ Update `PIPELINE-STATE.md` (section 9).
 
 With two to four scenes, the first scene you build is the look check, and you build the rest yourself without fanning out.
 
-1. **Pick a subset, just enough to prove the approach:** usually one or two scenes that test the style hardest, such as one dense with evidence or real UI and one with the biggest move (a chart, the showstopper). Never the whole film. Say which and why in a line. Together they should run under about a minute.
+1. **Pick a subset, enough to prove the approach:** one or two scenes that test the style hardest, such as one dense with evidence or real UI and one with the biggest move (a chart, the showstopper). Never the whole film. Say which and why in a line. Together they should run under about a minute.
 2. **Read the style once:** its full entry in `motion-styles.md`, its spec (and the trend-pack `README.md` for a pack spec), `references/brand-kit.md`, and for HyperFrames `hyperframes-creative`'s `references/house-style.md`.
 3. **Build them for real** in the chosen style, to the bar in section 7: the real assets, the brand, the talking-head layout, the VO timings if they're back, and a sample cut of the root (only those scenes, back to back). Build the style's shared kit (tokens, components, motion helpers) here, so the full build reuses it.
 4. **Check, then snapshot** 8 to 12 key moments across the sample scenes: each scene's opener, its signature move mid-flight and landed, and any full-screen beat. Run `node references/taste-check.mjs <project>` too, and fix its findings. HyperFrames: `npx hyperframes snapshot --at <t1>,<t2>,… --no-end` writes the frames and a `contact-sheet.jpg`. Remotion: render stills and tile them. Look at the sheet downscaled to 1280 px wide (section 9) against section 7 and the brand, and fix what falls short before showing it.
@@ -135,7 +135,7 @@ With two to four scenes, the first scene you build is the look check, and you bu
 
 ## 4. Parallel build
 
-Spawn the agents in a single message so they run concurrently. Give each one a short brief: the project path, its scenes or job, its output paths, and the paths of `BUILD-KIT.md`, `STORYBOARD.md`, the VO timings and, for Sonnet builders, `DESIGN-CARDS.md`. Don't paste files into briefs; point to them.
+Spawn the agents in one message so they run concurrently. Give each one a short brief: the project path, its scenes or job, its output paths, and the paths of `BUILD-KIT.md`, `STORYBOARD.md`, the VO timings and, for Sonnet builders, `DESIGN-CARDS.md`. Don't paste files into briefs; point to them.
 
 | Workstream | Agent | Produces | Model, effort | Skip when |
 |---|---|---|---|---|
@@ -164,12 +164,12 @@ Spawn the agents in a single message so they run concurrently. Give each one a s
 **Lean also saves on agents:** 4 to 6 scenes per builder rather than 3 to 5, no separate showstopper agent, and no reviewer unless the user asked.
 
 - **Builder model.** Three choices at intake (`references/intake.md`, h): **Sonnet** (the default), **Sonnet with the showstopper on Opus**, and **Opus**. The showstopper is the scene that asks most of the builder's taste, so the middle choice puts one Opus agent there and keeps the rest cheap. Opus throughout is the safer pick for a Showcase film or a Medium, High or Highest cost style: a past film whose scenes were first built on Sonnet had to be rebuilt on Opus, then fixed again.
-- **Giving Sonnet builders design taste.** Sonnet builders get what the session decided, not room to decide: `DESIGN-CARDS.md` (section 3b), each scene anchored to an approved reference scene, registry blocks in place of hand-built effects, `references/taste-check.mjs` run on their own scenes, and a fixed self-critique before they report (`agents/bvp-scene-builder.md`). The independent reviewer is recommended with Sonnet, even in Lean. A user who picked Sonnet and sees builder scenes fail twice can be offered Opus for the fixes, but never switch without asking.
+- **Giving Sonnet builders design taste.** Sonnet builders get what the session decided, not room to decide: `DESIGN-CARDS.md` (section 3b), each scene anchored to an approved reference scene, registry blocks in place of hand-built effects, `references/taste-check.mjs` run on their own scenes, and a fixed self-critique before they report (`agents/bvp-scene-builder.md`). Recommend the independent reviewer with Sonnet, even in Lean. If a user picked Sonnet and sees builder scenes fail twice, offer Opus for the fixes, but never switch without asking.
 - **Sort every fix by size before you spawn anything** (`references/fixes.md`): a tiny fix (a word, a number, a colour, a timing, a small move) the main session makes itself with `Edit`; a small or medium fix goes to one fresh `bvp-scene-builder` on Sonnet at medium; only a redesign goes to Opus. A fix that fails once moves up one size, with the first attempt's report.
 - **Every fix goes out as a fix card,** one per problem:
   - **Where:** scene and timecode range.
   - **What's wrong:** as observed.
-  - **Target:** something a snapshot can confirm, for example "the headline is fully on screen by 12.4 s and holds for 2 s".
+  - **Target:** something a snapshot can confirm, such as "the headline is fully on screen by 12.4 s and holds for 2 s".
   - **Must not change:** the parts that are right.
   - **Don't fake it:** the shortcut that would only appear to fix it, such as shrinking type below the brand minimum to make it fit.
 
@@ -183,11 +183,11 @@ Spawn the agents in a single message so they run concurrently. Give each one a s
 - Run at most six scene builders at once, plus the showstopper agent.
 - **Over about five minutes,** build in waves (`references/long-films.md`).
 
-**Spawning.** Always pass `model` and `effort` explicitly on every spawn, from the tables above. An explicit setting overrides the agent's own defaults and anything inherited from the session, so the routing holds wherever it runs.
+**Spawning.** Always pass `model` and `effort` on every spawn, from the tables above. An explicit setting overrides the agent's own defaults and anything inherited from the session, so the routing holds wherever it runs.
 
 - Name the model by family (`opus`, `sonnet`, `haiku`): that is all an agent call takes, and each family name means its latest version (today Opus 5.5, Sonnet 5.5 and Haiku 5.5).
 - **Agents can start agents.** In current Claude Code a subagent has the Agent tool (checked November 2026), so `bvp-video-creator` and the `real-sound` lead fan out like the main session. If a session has no Agent tool, it runs the workstreams itself, one at a time, with the same briefs and settings, and says so in its report.
-- If this skill's agents aren't installed (`references/tooling.md`), spawn `general-purpose` agents with the same model and effort, and start each brief with the body of the matching file in `agents/`.
+- If you haven't installed this skill's agents (`references/tooling.md`), spawn `general-purpose` agents with the same model and effort, and start each brief with the body of the matching file in `agents/`.
 - Before spawning, say the plan in one line (for example, "6 scene builders on Sonnet: 3 at medium, 3 at high; showstopper on Opus at xhigh; music Haiku low"), so the user sees it and can change any of it.
 - Where a model doesn't offer the effort in its row, use the nearest it does.
 - The user's choice wins: if they name a model or effort for the whole build or for one workstream, use it instead. The builder model from intake applies to `bvp-scene-builder` only (the showstopper excepted in the hybrid choice); the reviewer stays on Opus.
@@ -201,12 +201,12 @@ Spawn the agents in a single message so they run concurrently. Give each one a s
 
 One pass, after every workstream reports back:
 
-1. **Retime.** If any scene was built on estimated timings, retime it to the real VO, and land each key visual beat on the word that names it. If that moved any cue, rewrite `audio/cues.json` and re-place the effects (`references/sound.md`, "Cues").
+1. **Retime.** If you built any scene on estimated timings, retime it to the real VO, and land each key visual beat on the word that names it. If that moved any cue, rewrite `audio/cues.json` and re-place the effects (`references/sound.md`, "Cues").
 2. **Mix.** Put the bed under the VO (`references/audio-and-voice.md`; `hyperframes-audio` or Remotion volume callbacks), and wire in the sound-effect placements.
 3. **Check.** Spawn one `bvp-qa-runner` (Haiku, low) for HyperFrames `hyperframes lint` and `hyperframes check` (Remotion: typecheck plus a few-frame test render), and for `node references/taste-check.mjs <project>` (the margins, type-size and colour-pair rules that `check` doesn't test; a SKIPPED result is not a pass, so say so), and for snapshots of every scene's key frames with downscaled contact sheets. Give it the sound level: it runs that level's checks (`references/sound.md`). For the listening review, it first renders the draft that level allows.
-4. **Fix what's broken,** sorted by size (`references/fixes.md`). Failed checks, and the brand basics on the contact sheets: the right logo file for the background, sentence-case headlines, fonts actually loaded, and the talking-head framing. Send them to `bvp-scene-builder` fix agents (section 4) as fix cards, grouped so each agent gets several scenes, then re-check only those scenes. Fix sound misses yourself (a level, an offset, a placement), and re-run only the sound checks. Don't judge the craft here; step 5 does that once.
+4. **Fix what's broken,** sorted by size (`references/fixes.md`). Failed checks, and the brand basics on the contact sheets: the right logo file for the background, sentence-case headlines, fonts loaded, and the talking-head framing. Send them to `bvp-scene-builder` fix agents (section 4) as fix cards, grouped so each agent gets several scenes, then re-check only those scenes. Fix sound misses yourself (a level, an offset, a placement), and re-run only the sound checks. Don't judge the craft here; step 5 does that once.
 5. **Review, once.** Who reviews depends on intake (2g). Agents catch polish and people catch what matters, so the user sees the draft right after this step, not after a second agent round (`references/fixes.md` section 6).
-   - **Without the reviewer,** review the cut yourself on the eight axes in `agents/bvp-reviewer.md`, from the contact sheets: retell it first, then score it honestly. Anything under 8 gets a fix card. One round.
+   - **Without the reviewer,** review the cut yourself on the eight axes in `agents/bvp-reviewer.md`, from the contact sheets: retell it first, then score it. Anything under 8 gets a fix card. One round.
    - **With the reviewer,** have `bvp-qa-runner` build the review pack: contact sheets of one frame every 1 to 2 s (every 4 s past three minutes, plus each scene's key frames), 12-frame strips around each signature move, the words as timed, the facts table and the sound report, all downscaled to 1280 px. Then spawn a fresh `bvp-reviewer` (Opus, medium) with only that pack. Compare its retell with the big idea, and turn its problems into fix cards.
      - **PASS:** nothing to do.
      - **FIX:** fix the problems and re-check those scenes. No second review.
@@ -215,7 +215,7 @@ One pass, after every workstream reports back:
      Put any open problems in the review sheet's notes for the user: their notes move a film more than another reviewer would.
 6. **Open the Studio preview.**
 
-**Render gate: never render without the user's go-ahead.** Share the key stills, the Studio preview and the review sheet as a Google Sheet (`references/google-workspace-deliverables.md`) together, then wait. The sheet goes out now, not after the render, so stakeholders who don't use Studio can mark up changes while they're still cheap. That covers every render: the delivery render, re-renders after small fixes, and test renders of variants. The gate holds whatever approvals the user picked, except an auto build (`references/auto-build.md`), which renders once its checks pass. Draft renders for checking are allowed without asking: the listening review's (`references/sound.md`), which the user approved by picking that level, and chapter drafts in a long film (`references/long-films.md`). They're never shared. Snapshots and previews are fine at any time. If the user asks for a change while a render is running, stop the render, because it's stale.
+**Render gate: never render without the user's go-ahead.** Share the key stills, the Studio preview and the review sheet as a Google Sheet (`references/google-workspace-deliverables.md`) together, then wait. The sheet goes out now, not after the render, so stakeholders who don't use Studio can mark up changes while they're still cheap. That covers every render: the delivery render, re-renders after small fixes, and test renders of variants. The gate holds whatever approvals the user picked, except an auto build (`references/auto-build.md`), which renders once its checks pass. You may render drafts for checking without asking: the listening review's (`references/sound.md`), which the user approved by picking that level, and chapter drafts in a long film (`references/long-films.md`). They're never shared. Snapshots and previews are fine at any time. If the user asks for a change while a render is running, stop the render, because it's stale.
 
 ## 6. Deliver, and make edits cheap
 
@@ -227,7 +227,7 @@ Hand back, every time:
 - **The review sheet link** again (the one shared at the render gate), with its preview links pointing at the final file if it's hosted.
 - **The storyboard and VO doc links** again, plus the music credit line if the film is external and the track needs one.
 - **The sound, in numbers,** if sound was on: the mix's loudness and true peak, how many cues got an effect, and the critique's verdict if the listening review ran.
-- **For an external film, an approval reminder:** whoever signs off your brand must see it before it goes out. If VoiceStudio's default engine voiced it, say that its weights are licensed for non-commercial use only. That is fine for an internal film. Before the film goes outside your organisation, check that the voice is cleared.
+- **For an external film, an approval reminder:** whoever signs off your brand must see it before it goes out. If VoiceStudio's default engine voiced it, say that its weights carry a non-commercial licence only. That is fine for an internal film. Before the film goes outside your organisation, check that the voice is cleared.
 - **The estimated cost,** from `python3 <skill>/references/cost-report.py` run in the project folder: the total, the agent count and the split between build, fixes from agent review and fixes from the user's review, in one line.
 
 To apply feedback, at the gate or after delivery: re-read the sheet, act on every open row, and fill in its status and notes (`references/google-workspace-deliverables.md`, "Review sheet"). Sort the notes by size (`references/fixes.md`): tiny ones the main session edits itself, small and medium ones go to fresh Sonnet fix agents as fix cards, several scenes per agent, and only a redesign goes to Opus. Ask the user to send one list per pass. For a mix change, re-run the sound checks, plus earshot's `ab` on the before and after if the listening review is on. Then show the changed stills and go back through the render gate.
@@ -258,12 +258,12 @@ The default whenever the user supplies a talking head, without asking: full scre
 
 ## 9. Keeping the cost down
 
-In past builds, about 84% of the cost was context: every call re-reads everything the agent has accumulated. Output, which effort mostly controls, was the rest. So the cheapest build is one where every agent, the main session included, carries only what it needs.
+In past builds, about 84% of the cost was context: every call re-reads everything the agent has accumulated. Output, which the effort setting mostly controls, was the rest. So the cheapest build is one where every agent, the main session included, carries only what it needs.
 
-- **Read the part, not the file.** Intake reads `style-index.md` and the chooser table, not the whole menu. The style's full entry and spec are read once, at the look check. Builders read `BUILD-KIT.md`. The auto-build, long-film and talking-head references are read only when they apply. Search a framework skill (`grep -n`) for the section you need rather than reading the whole skill and its references.
+- **Read the part, not the file.** Intake reads `style-index.md` and the chooser table, not the whole menu. Read the style's full entry and spec once, at the look check. Builders read `BUILD-KIT.md`. Read the auto-build, long-film and talking-head references only when they apply. Search a framework skill (`grep -n`) for the section you need rather than reading the whole skill and its references.
 - **Small pictures.** Every image you look at stays in context for the rest of the session. Look at contact sheets downscaled to 1280 px wide (`ffmpeg -y -i contact-sheet.jpg -vf scale=1280:-1 contact-sheet-1280.jpg`), and open a full-size frame only where a sheet shows a problem. Full-size sheets are for the user.
 - **Delegate the loops.** Lint, check, snapshot, sound and render checks go to `bvp-qa-runner`, which brings back only the results. earshot's text reports stay with it; a full JSON timeline would fill the context, so nobody reads one.
-- **Review once.** The craft is judged in one place (section 5, step 5), not at every step. The reviewer costs one Opus agent, reading downscaled sheets, and runs once.
+- **Review once.** Judge the craft in one place (section 5, step 5), not at every step. The reviewer costs one Opus agent, reading downscaled sheets, and runs once.
 - **Sound costs scale with the level.** Sound effects, checked, costs minutes of computer time and no renders. The listening review's main cost is a draft render per round, so stop at two rounds. Real recorded sound adds about a dozen agent runs, so recommend it only where the film needs real-world sound.
 - **Keep the main session short.** Keep `PIPELINE-STATE.md` in the project root: the phase, every decision from intake (and in an auto build, each decision's reason), the doc and sheet links, key paths, the waves done and what's next. Update it at each gate and after each wave, so a new session can resume from it alone. Suggest a `/compact` once, before the build (section 3b), and again only in a long film.
 - **Build once.** The look check and `BUILD-KIT.md` exist so scenes aren't rebuilt. Fix agents get exact notes and only the scenes that failed.

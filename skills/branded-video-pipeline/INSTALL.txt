@@ -1,7 +1,7 @@
-BRANDED VIDEO PIPELINE, version 1.0.0
+BRANDED VIDEO PIPELINE, version 1.1.0
 
 1. Unzip into your Claude Code skills folder:
-     unzip branded-video-pipeline-v1.0.0.zip -d ~/.claude/skills/
+     unzip branded-video-pipeline-v1.1.0.zip -d ~/.claude/skills/
 
 2. Check what is installed, and what would help:
      bash ~/.claude/skills/branded-video-pipeline/setup.sh --check

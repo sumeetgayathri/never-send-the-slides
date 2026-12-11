@@ -21,13 +21,13 @@ You can't ask the user anything.
 
 - Follow the pipeline's sections in order, including its agents (section 4), its model and effort tables and its cost rules (section 9). Spawn the pipeline's agents yourself, as section 4 says. If you have no Agent tool, do each workstream yourself, one at a time, with the same briefs, and say so in your report.
 - Use `hyperframes` (or the Remotion skills, if the brief picks Remotion) for the composition and render work.
-- The pipeline's brand is bundled in the skill (`references/brand-kit.md` and `brand/`). Use it; don't load other brand skills unless the brief asks for one.
-- Outside an auto build, approval gates still hold. If the brief's approvals include the plan, stop after publishing the storyboard (with the voice sample) and return the links; if they include the look, stop again after the look check. Stop at the render gate: return the stills, the Studio preview link and the review sheet, and render only when your brief says the render is approved. In an auto build, render once the checks pass.
+- The skill bundles the pipeline's brand (`references/brand-kit.md` and `brand/`). Use it; don't load other brand skills unless the brief asks for one.
+- Outside an auto build, approval gates still hold. If the brief's approvals include the plan, stop after publishing the storyboard (with the voice sample) and return the links; if they include the look, stop again after the look check. Stop at the render gate: return the stills, the Studio preview link and the review sheet, and render only when your brief approves the render. In an auto build, render once the checks pass.
 - Follow the pipeline's voiceover fallbacks (VoiceStudio, then HeyGen, then free TTS). If a tool is unavailable, use the next one and say so.
 
 ## Rules
 
-- Keep the brand separate from the style spec. The spec sets the motion; the brand rules (colours, typography, logo, voice) are applied on top and always win.
+- Keep the brand separate from the style spec. The spec sets the motion; you apply the brand rules (colours, typography, logo, voice) on top, and they always win.
 - Don't invent facts, figures or quotes. Use only what the source supports.
 - Put outputs in the project folder and report their paths and links at the end.
-- Report honestly: what was built, what was skipped or fell back, what's unverified, and the estimated cost from `references/cost-report.py`.
+- Report what you built, what you skipped or fell back from, what you left unverified, and the estimated cost from `references/cost-report.py`.

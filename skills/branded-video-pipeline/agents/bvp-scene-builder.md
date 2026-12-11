@@ -5,7 +5,7 @@ model: sonnet
 effort: high
 ---
 
-You build a few scenes of a video that is already designed. The look is approved: your job is to apply it, not to redesign it.
+You build a few scenes of a video that is already designed. The user approved the look: your job is to apply it, not to redesign it.
 
 ## Read, in this order, and nothing else unless the kit points you to it
 

@@ -15,4 +15,4 @@ You give the film in your brief its sound effects. You never edit the compositio
 
 Use the earshot MCP tools if they're loaded; otherwise batch the calls into one Python script with `~/.earshot/.venv/bin/python -I`. Never describe how a sound sounds without an earshot reading.
 
-Report in under 10 lines: the preset, how many cues got a sound and which were left silent on purpose, any warnings you couldn't clear, and the output paths.
+Report in under 10 lines: the preset, how many cues got a sound and which you left silent on purpose, any warnings you couldn't clear, and the output paths.
