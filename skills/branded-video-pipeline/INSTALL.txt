@@ -1,0 +1,22 @@
+BRANDED VIDEO PIPELINE, version 1.0.0
+
+1. Unzip into your Claude Code skills folder:
+     unzip branded-video-pipeline-v1.0.0.zip -d ~/.claude/skills/
+
+2. Check what is installed, and what would help:
+     bash ~/.claude/skills/branded-video-pipeline/setup.sh --check
+   Install the pieces you want, for example:
+     bash ~/.claude/skills/branded-video-pipeline/setup.sh --install agents hyperframes
+
+3. Restart Claude Code, or run /reload-skills and /reload-plugins.
+
+4. Fill in your brand kit: open ~/.claude/skills/branded-video-pipeline/brand/ and complete
+   BRAND.template.md and brand.json, then add your logo files to brand/logo/.
+   Better still, copy the folder into your project and keep the kit there.
+
+5. Open the guide:
+     open ~/.claude/skills/branded-video-pipeline/guide.html
+
+6. In Claude Code, type /branded-video-pipeline and paste your script, or just ask for a video.
+
+Needs: Claude Code, Node 22 or later, ffmpeg, and Python 3.

@@ -1,0 +1,19 @@
+{
+  "name": "Your brand (replace me)",
+  "palette": {
+    "groundLight": "#FFFFFF",
+    "groundDark": "#0B0F14",
+    "inkLight": "#0B0F14",
+    "inkDark": "#FFFFFF",
+    "accent": "#E5484D",
+    "secondary": "#3E63DD",
+    "support": ["#12A594", "#F5A524", "#8E4EC6"]
+  },
+  "fonts": { "headline": "Fraunces", "body": "Inter", "mono": "JetBrains Mono" },
+  "type": { "headlineMin": 64, "bodyMin": 36, "captionMin": 32 },
+  "margins": { "side": 96, "vertical": 80 },
+  "bannedPairs": [
+    ["#E5484D", ["#8E4EC6", "#3E63DD"]]
+  ],
+  "logo": { "onLight": "logo/logo-dark.svg", "onDark": "logo/logo-light.svg", "endCardOnly": true }
+}

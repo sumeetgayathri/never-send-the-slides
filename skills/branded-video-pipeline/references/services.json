@@ -1,0 +1,179 @@
+[
+ {
+  "group": "Build the film",
+  "items": [
+   {
+    "name": "HyperFrames",
+    "url": "https://hyperframes.heygen.com",
+    "logo": null,
+    "mono": "HF",
+    "when": "Always",
+    "what": "Builds every film: HTML and GSAP rendered to MP4, with a Studio preview, lint and a 4K render."
+   },
+   {
+    "name": "GSAP",
+    "url": "https://gsap.com",
+    "logo": "greensock",
+    "mono": "",
+    "when": "Always",
+    "what": "Drives every animation inside the compositions."
+   },
+   {
+    "name": "ffmpeg",
+    "url": "https://ffmpeg.org",
+    "logo": "ffmpeg",
+    "mono": "",
+    "when": "Always",
+    "what": "Cuts, crops, mixes audio and shrinks the sheets Claude looks at."
+   },
+   {
+    "name": "Remotion",
+    "url": "https://www.remotion.dev",
+    "logo": null,
+    "mono": "R",
+    "when": "Only if you ask",
+    "what": "A second build framework. It needs a paid company licence, so Claude asks first."
+   }
+  ]
+ },
+ {
+  "group": "Voice and words",
+  "items": [
+   {
+    "name": "VoiceStudio",
+    "url": "https://github.com/debpalash/VoiceStudio",
+    "logo": null,
+    "mono": "VS",
+    "when": "First choice for a generated voice",
+    "what": "Free local voiceover with voice design and cloning. Its default voice model is licensed for non-commercial use only. That is fine for an internal film. Check that the voice is cleared before the film goes outside your organisation."
+   },
+   {
+    "name": "HeyGen",
+    "url": "https://www.heygen.com",
+    "logo": null,
+    "mono": "HG",
+    "when": "Fallback",
+    "what": "Voiceover when VoiceStudio isn't there. Also catalogue music, avatars and cutouts."
+   },
+   {
+    "name": "Kokoro",
+    "url": "https://github.com/hexgrad/kokoro",
+    "logo": null,
+    "mono": "K",
+    "when": "Last fallback",
+    "what": "Free text-to-speech when nothing else is available."
+   },
+   {
+    "name": "Parakeet",
+    "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+    "logo": "nvidia",
+    "mono": "",
+    "when": "With a voiceover or talking head",
+    "what": "Times every word, so visuals land on the spoken word. Claude then snaps each time to the silences."
+   }
+  ]
+ },
+ {
+  "group": "Sound",
+  "items": [
+   {
+    "name": "earshot",
+    "url": "https://github.com/Leonxlnx/earshot",
+    "logo": null,
+    "mono": "E",
+    "when": "When sound is on",
+    "what": "Measures loudness, describes and ranks sounds, picks the score, places effects and reviews the mix. It runs on your Mac and nothing leaves it."
+   },
+   {
+    "name": "Gemini",
+    "url": "https://ai.google.dev",
+    "logo": "googlegemini",
+    "mono": "",
+    "when": "Optional, with your consent",
+    "what": "A second opinion on the mix. It uploads the audio to Google, so Claude only asks."
+   }
+  ]
+ },
+ {
+  "group": "Look, footage and research",
+  "items": [
+   {
+    "name": "Higgsfield",
+    "url": "https://higgsfield.ai",
+    "logo": null,
+    "mono": "H",
+    "when": "If you ask, and you approve the credits",
+    "what": "Generates image-to-video clips, such as animated characters or backgrounds. Claude quotes the credits first."
+   },
+   {
+    "name": "Figma",
+    "url": "https://www.figma.com",
+    "logo": "figma",
+    "mono": "",
+    "when": "Optional",
+    "what": "Pulls brand assets and frames into scenes."
+   },
+   {
+    "name": "Firecrawl",
+    "url": "https://www.firecrawl.dev",
+    "logo": "firecrawl",
+    "mono": "",
+    "when": "For research",
+    "what": "Reads sources and grabs brand assets from websites."
+   },
+   {
+    "name": "Playwright",
+    "url": "https://playwright.dev",
+    "logo": "playwright",
+    "mono": "",
+    "when": "Optional",
+    "what": "Screenshots key frames in Studio and checks the layout by eye."
+   },
+   {
+    "name": "Chrome DevTools",
+    "url": "https://developer.chrome.com/docs/devtools",
+    "logo": "googlechrome",
+    "mono": "",
+    "when": "Optional",
+    "what": "Console errors, performance traces and CSS checks on heavy scenes."
+   },
+   {
+    "name": "reanimate",
+    "url": "https://github.com/NiazMorshed2007/reanimate",
+    "logo": null,
+    "mono": "Re",
+    "when": "When you bring a reference",
+    "what": "Measures a reference video's motion in numbers and checks a scene against it."
+   },
+   {
+    "name": "argo",
+    "url": "https://github.com/shreyaskarnik/argo",
+    "logo": null,
+    "mono": "A",
+    "when": "For a live web product",
+    "what": "Records a real, running app as footage for product scenes."
+   },
+   {
+    "name": "Simple Icons and SVG Logos",
+    "url": "https://simpleicons.org",
+    "logo": null,
+    "mono": "SI",
+    "when": "When a scene names a tool",
+    "what": "Logos and icons for other products. A mark names the product and never decorates."
+   }
+  ]
+ },
+ {
+  "group": "Docs and delivery",
+  "items": [
+   {
+    "name": "Google Drive, Docs and Sheets",
+    "url": "https://drive.google.com",
+    "logo": "googledrive",
+    "mono": "",
+    "when": "Optional",
+    "what": "The storyboard and script arrive as Google Docs, and the review sheet as a Google Sheet."
+   }
+  ]
+ }
+]
