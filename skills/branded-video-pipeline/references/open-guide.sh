@@ -3,6 +3,8 @@
 #
 #   bash open-guide.sh                  the guide tab
 #   bash open-guide.sh styles           the style gallery
+#   bash open-guide.sh agents           how Claude builds it (also: spawn, services)
+#   bash open-guide.sh costs            keeping costs low (also: habits)
 #   bash open-guide.sh <style-id>       one style, such as kurzgesagt-flat-vector-with-depth
 #
 # `open file:///…/guide.html#id` loses the #id in some browsers (checked with Talon, November 2026), so this

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.2
+- `SKILL.md` and `open-guide.sh` list all four guide tabs and the ids that open them.
+
 ## 1.1.1
 - Fixed the broken service logos on the "How Claude builds it" tab. They now live in `references/guide/services/`.
 
