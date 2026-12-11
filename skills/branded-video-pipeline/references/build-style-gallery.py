@@ -221,7 +221,7 @@ def services_html():
         md += [f"## {g['group']}", "", "| Service | Used | What it does |", "|---|---|---|"]
         for i in g["items"]:
             if i["logo"]:
-                tile = f'<span class="svc-logo"><img src="brand/services/{i["logo"]}.svg" alt="" width="28" height="28" loading="lazy"></span>'
+                tile = f'<span class="svc-logo"><img src="references/guide/services/{i["logo"]}.svg" alt="" width="28" height="28" loading="lazy"></span>'
             else:
                 tile = f'<span class="svc-logo mono" aria-hidden="true">{html.escape(i["mono"])}</span>'
             out.append(f'<a class="card svc" href="{html.escape(i["url"])}" target="_blank" rel="noopener">{tile}<span><b>{html.escape(i["name"])}</b>'
