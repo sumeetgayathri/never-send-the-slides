@@ -31,6 +31,12 @@ bvp=$(tr -d '[:space:]' < skills/branded-video-pipeline/VERSION)
 grep -q "branded-video-pipeline-v$bvp.zip" skills/branded-video-pipeline/INSTALL.txt && ok "INSTALL.txt names v$bvp zip" || fail "INSTALL.txt does not name branded-video-pipeline-v$bvp.zip (run package.sh)"
 grep -q "version $bvp" skills/branded-video-pipeline/INSTALL.txt && ok "INSTALL.txt header says $bvp" || fail "INSTALL.txt header does not say version $bvp"
 
+# 3b. downloads/ holds the current build of each skill.
+zv=$(unzip -p downloads/zen-deck.skill zen-deck/VERSION 2>/dev/null | tr -d '[:space:]')
+bv=$(unzip -p downloads/branded-video-pipeline.zip branded-video-pipeline/VERSION 2>/dev/null | tr -d '[:space:]')
+[ "$zv" = "$(tr -d '[:space:]' < skills/zen-deck/VERSION)" ] && ok "downloads/zen-deck.skill is $zv" || fail "downloads/zen-deck.skill is '$zv'; run package-all.sh"
+[ "$bv" = "$bvp" ] && ok "downloads/branded-video-pipeline.zip is $bv" || fail "downloads/branded-video-pipeline.zip is '$bv'; run package-all.sh"
+
 # 4. Script syntax.
 while IFS= read -r f; do bash -n "$f" && ok "bash -n $f" || fail "bash syntax: $f"; done < <(find skills -name '*.sh')
 while IFS= read -r f; do node --check "$f" >/dev/null 2>&1 && ok "node --check $f" || fail "node syntax: $f"; done < <(find skills \( -name '*.js' -o -name '*.mjs' \))

@@ -48,7 +48,7 @@ Restart Claude Code, then try one of these prompts.
 
 > Here is my voiceover, `~/talks/listening/voice.m4a`, and its subtitles, `voice.srt`. Make an animated video in my brand.
 
-Prefer a packaged download? See [Releases](../../releases), or build the packages yourself with `bash scripts/package-all.sh`.
+Prefer a packaged download? Take the latest build from [`downloads/`](downloads/), see what changed in its [README](downloads/README.md), or browse older versions on [Releases](../../releases). You can also build the packages with `bash scripts/package-all.sh`.
 
 ## How the pieces fit
 
@@ -77,6 +77,7 @@ Prefer a packaged download? See [Releases](../../releases), or build the package
 |---|---|
 | `skills/zen-deck/` | The deck skill: workflow, deck library, Keynote scripts, neutral theme, worked example |
 | `skills/branded-video-pipeline/` | The video skill: workflow, eight agents, style specs, brand-kit template, set-up script, user guide |
+| `downloads/` | The latest installable package of each skill, with a list of what changed |
 | `docs/` | The philosophy, the workflow, install help and a reference for both skills |
 | `scripts/` | `validate.sh` checks the repo. `package-all.sh` builds the install packages |
 | `RELEASING.md` | How to ship a new version |

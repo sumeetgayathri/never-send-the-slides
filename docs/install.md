@@ -22,9 +22,9 @@ ln -s "$PWD/skills/branded-video-pipeline" ~/.claude/skills/branded-video-pipeli
 
 Then run `git pull` to update.
 
-## Option B: download a release
+## Option B: download a package
 
-Open [Releases](https://github.com/sumeetgayathri/never-send-the-slides/releases) and download:
+Take the latest build from [`downloads/`](../downloads/README.md). It has fixed file names, so `unzip branded-video-pipeline.zip` works. For an older version, open [Releases](https://github.com/sumeetgayathri/never-send-the-slides/releases) and download:
 
 - `branded-video-pipeline-v<version>.zip`
 - `zen-deck.skill` (a zip file with a different extension)
