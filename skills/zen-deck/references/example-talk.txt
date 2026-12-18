@@ -1,0 +1,30 @@
+Every team I know wants to ship faster.
+So they plan bigger releases.
+And bigger releases arrive later.
+For years, we shipped four times a year.
+Each release was a big, loud moment.
+Then months of silence.
+It felt safe, but it was slow.
+And every release was stressful.
+Here is what we learned.
+Small batches beat big bets.
+We changed three things.
+First, we made every change small.
+The average pull request shrank from nine hundred lines to under two hundred.
+Second, we shipped behind flags.
+A feature can be live in production and still switched off.
+Third, we listened to real signals.
+Support tickets, usage data, customer interviews and team retros.
+Now they arrive every week, on every screen we use.
+All of it flows into one place.
+The result?
+Lead time fell from forty days to four.
+Here is how a change moves now.
+Write it, review it, ship it, measure it.
+Our release calendar used to have four big moments.
+Now there is a steady pulse.
+It got harder before it got easier.
+But the curve turned.
+Try one thing this week.
+Make your next change smaller.
+Thank you.
