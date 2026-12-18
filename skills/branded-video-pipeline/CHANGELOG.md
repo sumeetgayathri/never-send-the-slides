@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+- `setup.sh --install` now accepts spaces as well as commas, so the `INSTALL.txt` example (`--install agents hyperframes`) installs both pieces. Before, it read only the first word and skipped the rest without a warning.
+- `package.sh` now updates the version in the `INSTALL.txt` heading as well as the zip name, and its release note names the per-skill tag.
+
 ## 1.1.2
 - `SKILL.md` and `open-guide.sh` list all four guide tabs and the ids that open them.
 

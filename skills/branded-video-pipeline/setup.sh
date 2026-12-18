@@ -3,7 +3,7 @@
 #
 #   bash setup.sh                     ask about each missing piece (run it in Terminal after unzipping)
 #   bash setup.sh --check             print what's installed, one line per piece; changes nothing
-#   bash setup.sh --install a,b,c     install those pieces without asking ("recommended" = agents,hyperframes,earshot)
+#   bash setup.sh --install a,b,c     install those pieces without asking (spaces work too: a b c) ("recommended" = agents,hyperframes,earshot)
 #
 # Pieces: agents, hyperframes, earshot, montage, reanimate, argo, playwright, devtools, firecrawl;
 # remotion installs only when named (it needs a paid company licence, so it is never offered).
@@ -146,7 +146,8 @@ case "${1:-}" in
     exit 0 ;;
   --install)
     prereqs
-    ids="${2:-}"; [ "$ids" = recommended ] && ids=agents,hyperframes,earshot
+    shift; ids="$*"; ids="${ids// /,}"   # accept "a,b,c" or "a b c"
+    [ "$ids" = recommended ] && ids=agents,hyperframes,earshot
     IFS=, read -ra want <<< "$ids"
     for id in "${want[@]}"; do [ "$(status "$id")" = ok ] && echo "$id: already installed" || run_install "$id"; done
     write_state
