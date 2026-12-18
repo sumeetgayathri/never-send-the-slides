@@ -82,3 +82,7 @@ theme, plan the slides in `PLAN.md`, build the deck with a script in
 - `references/`: the theme guide (schema and how to extract a theme from a
   PDF, website or template), animation patterns, the Keynote guide and a
   complete worked example deck that runs with any theme.
+
+## Licence
+
+MIT for the code and `SKILL.md`. CC BY 4.0 for the written guides. Read `LICENSE` in this folder, and `NOTICE.md` in the [repository](https://github.com/sumeetgayathri/never-send-the-slides) for details.

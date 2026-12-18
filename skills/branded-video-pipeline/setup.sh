@@ -146,7 +146,7 @@ case "${1:-}" in
     exit 0 ;;
   --install)
     prereqs
-    shift; ids="$*"; ids="${ids// /,}"   # accept "a,b,c" or "a b c"
+    shift; ids="$*"; ids=$(echo "${ids// /,}" | tr -s ,)   # accept "a,b,c", "a b c" or "a, b"
     [ "$ids" = recommended ] && ids=agents,hyperframes,earshot
     IFS=, read -ra want <<< "$ids"
     for id in "${want[@]}"; do [ "$(status "$id")" = ok ] && echo "$id: already installed" || run_install "$id"; done

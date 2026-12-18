@@ -36,4 +36,4 @@ HyperFrames, GSAP, ffmpeg, VoiceStudio, HeyGen, Parakeet, earshot and more. Each
 
 ## Licence
 
-Add a licence before you share this widely. Third-party tools it calls have their own licences, noted in `references/services.md`.
+MIT for the code, agents and `SKILL.md`. CC BY 4.0 for the written guides, style specs and images. Read `LICENSE` in this folder, and `NOTICE.md` in the [repository](https://github.com/sumeetgayathri/never-send-the-slides) for the file-by-file list. Third-party tools it calls have their own licences, noted in `references/services.md`.
